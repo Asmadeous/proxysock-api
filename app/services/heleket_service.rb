@@ -4,7 +4,8 @@ require 'digest'
 require 'base64'
 
 class HeleketService
-  BASE_URL = 'https://api.heleket.com'
+  # heleket.com is unreachable; Heleket moved the API to api.heleket.hk (support notice, Nov 2026).
+  BASE_URL = 'https://api.heleket.hk'
 
   def initialize
     @merchant_id = ENV['HELEKET_MERCHANT_ID']
