@@ -8,7 +8,7 @@ on:
 jobs:
     security_audit:
         name: Security Scan
-        runs-on: ubuntu-latest
+        runs-on: ubuntu-24.04 # setup-ruby has no Ruby 4.0.0 build for 26.04 yet
         steps:
             - uses: actions/checkout@v4
 

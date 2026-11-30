@@ -19,7 +19,7 @@ env:
 jobs:
   lint:
     name: Lint
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04 # setup-ruby has no Ruby 4.0.0 build for 26.04 yet
     steps:
       - uses: actions/checkout@v4
 
@@ -35,7 +35,7 @@ jobs:
 
   security:
     name: Security
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04 # setup-ruby has no Ruby 4.0.0 build for 26.04 yet
     steps:
       - uses: actions/checkout@v4
 
@@ -53,7 +53,7 @@ jobs:
 
   test:
     name: Test
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04 # setup-ruby has no Ruby 4.0.0 build for 26.04 yet
 
     services:
       postgres:
@@ -108,7 +108,7 @@ jobs:
 
   frontend-lint:
     name: Frontend Lint & Typecheck
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04 # setup-ruby has no Ruby 4.0.0 build for 26.04 yet
     steps:
       - uses: actions/checkout@v4
 
@@ -133,7 +133,7 @@ jobs:
 
   build:
     name: Build Docker Images
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04 # setup-ruby has no Ruby 4.0.0 build for 26.04 yet
     needs: [lint, security, test, frontend-lint]
     if: github.ref == 'refs/heads/main'
 
