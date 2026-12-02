@@ -13,7 +13,8 @@ import './checkout.css';
 import './add-funds.css';
 
 const methods: { value: string; name: string; description: string; image?: string }[] = [
-  { value: 'rexpay', name: 'RexPay', description: 'Pay by card. RexPay charges in NGN.', image: '/rexpay.svg' },
+  // RexPay hidden; uncomment to restore.
+  // { value: 'rexpay', name: 'RexPay', description: 'Pay by card. RexPay charges in NGN.', image: '/rexpay.svg' },
   { value: 'bachs', name: 'Bachs', description: 'Card, bank transfer, mobile money or crypto. Charged in USD.' },
   { value: 'heleket', name: 'Heleket', description: 'Pay with cryptocurrency.', image: '/heleket.webp' },
   // Plisio hidden during their outage; uncomment to restore.
@@ -32,7 +33,7 @@ export default function AddFunds() {
   const dark = useThemeStore(state => state.dark);
   const balance = useWalletBalance();
   const [amount, setAmount] = useState('');
-  const [method, setMethod] = useState('rexpay');
+  const [method, setMethod] = useState('bachs');
   const [session, setSession] = useState<Session | null>(null);
   const [busy, setBusy] = useState(false);
   const busyRef = useRef(false);

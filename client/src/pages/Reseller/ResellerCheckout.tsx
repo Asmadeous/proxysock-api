@@ -208,7 +208,8 @@ export default function ResellerCheckout({ onSuccess, onCancel }: ResellerChecko
     const nameFor = (item: CartItem) => item.product || item.plan?.name || item.esimPackage?.name || item.vpsPlan?.name || item.rdpPlan?.name || item.vpnPlan?.name || item.usaEsimPlan?.name || "Service";
     const methods: { value: string; name: string; description: string; image?: string; icon?: typeof Wallet }[] = [
         { value: "balance", name: "Wallet balance", description: `Available: ${money(userBalance)}`, icon: Wallet },
-        { value: "rexpay", name: "Card · RexPay", description: "Continue to RexPay to review the NGN charge and pay.", image: "/rexpay.svg" },
+        // RexPay hidden; uncomment to restore.
+        // { value: "rexpay", name: "Card · RexPay", description: "Continue to RexPay to review the NGN charge and pay.", image: "/rexpay.svg" },
         { value: "bachs", name: "Bachs", description: "Card, bank transfer, mobile money or crypto. Charged in USD.", icon: CreditCard },
         { value: "plisio", name: "Crypto · Plisio", description: "BTC, ETH, USDT and more.", image: "/plisio.webp" },
         { value: "heleket", name: "Crypto · Heleket", description: "Pay with cryptocurrency.", image: "/heleket.webp" },

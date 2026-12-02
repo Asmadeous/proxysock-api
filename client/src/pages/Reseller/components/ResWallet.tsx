@@ -10,7 +10,8 @@ import WorkspaceDialog from "../../SuperAdmin/components/WorkspaceDialog";
 import "../../UserDashboard/checkout.css";
 
 const DEPOSIT_METHODS: { value: string; name: string; description: string; image?: string }[] = [
-    { value: "rexpay", name: "RexPay", description: "Pay by card. RexPay charges in NGN.", image: "/rexpay.svg" },
+    // RexPay hidden; uncomment to restore.
+    // { value: "rexpay", name: "RexPay", description: "Pay by card. RexPay charges in NGN.", image: "/rexpay.svg" },
     { value: "bachs", name: "Bachs", description: "Card, bank transfer, mobile money or crypto. Charged in USD." },
     { value: "plisio", name: "Plisio", description: "Pay with cryptocurrency (BTC, ETH, USDT and more).", image: "/plisio.webp" },
     { value: "heleket", name: "Heleket", description: "Pay with cryptocurrency (BTC, ETH, USDT and more).", image: "/heleket.webp" },
@@ -35,7 +36,7 @@ export default function ResWallet() {
     const [withdrawAmount, setWithdrawAmount] = useState("");
     const [withdrawMethod, setWithdrawMethod] = useState("bank_transfer");
     const [withdrawDetails, setWithdrawDetails] = useState<Record<string, string>>({});
-    const [paymentGateway, setPaymentGateway] = useState("rexpay");
+    const [paymentGateway, setPaymentGateway] = useState("bachs");
     const [isProcessing, setIsProcessing] = useState(false);
 
     useEffect(() => {
